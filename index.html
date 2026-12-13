@@ -279,7 +279,7 @@ border-top:1px solid #555;
 
   <p style="color:#92999a;font-size:12px;line-height:1.7;">
     Identidad verificada. Bienvenido, sujeto 021.
-    Hay información reservada esperando por vos.
+    Hay información reservada esperando por ti.
   </p>
 
   <div style="
@@ -336,9 +336,63 @@ border-top:1px solid #555;
     <p style="color:#aeb5b6;font-size:12px;">
       Documento privado. Acceso exclusivo para el sujeto 021.
     </p>
-    <button onclick="alert('Mensaje confidencial: próximamente.')">
-      VER DOCUMENTO
-    </button>
+    
+<button onclick="document.getElementById('carta-secreta').style.display='block'">
+  ABRIR DOCUMENTO
+</button>
+
+<div id="carta-secreta" style="
+display:none;
+margin-top:20px;
+padding:20px;
+background:#171a1b;
+border:1px solid #8d292d;
+">
+
+  <p style="color:#d04449;font-size:10px;letter-spacing:3px;">
+    UMBRELLA CORPORATION // DOCUMENTO PRIVADO
+  </p>
+
+  <h2 style="color:#e5e5e5;letter-spacing:2px;">
+    CORRESPONDENCIA CONFIDENCIAL
+  </h2>
+
+  <p style="color:#92999a;font-size:10px;">
+    DESTINATARIO: SUJETO 021
+  </p>
+
+  <div style="
+  border-top:1px solid #555;
+  margin-top:18px;
+  padding-top:18px;
+  color:#dedede;
+  font-family:Georgia,serif;
+  font-size:15px;
+  line-height:2;
+  ">
+
+    <!-- ESCRIBÍ TU CARTA AQUÍ -->
+
+    <p>Para mi persona favorita...</p>
+
+    <p>Feliz cumpleaños corazonsote, deseo que en este día te la pases super al lado de tu familia y que Dios te conceda un montononon de años más.</p>
+
+    <p>Me hace feliz saber que puedo celebrar otro cumpleaños con vos, te amo muchote y quiero que sepas que sos alguien especial para mi, gracias porque se que haces el intento de entenderme cuando te cuento algo que me pone mal, gracias porque haces lo posible para estar conmigo, gracias por quererme cuando a veces ni yo misma lo hago.
+    Espero que podamos pasar muchas cosas juntos, crecer juntos, que en unos años estemos juntos en una casita con jardin asi bien maciza y luces y flores y... XD bueno no me excedo.
+      Deseo que en esta nueva etapa para vos y este nuevo año que viene esté lleno de muchos éxitos para vos, que podas progresar y ver de lo que sos capaz, estoy orgullosa y feliz de ver que intentas ser mejor cada día.
+    Que este sea uno de tantos cumpleaños que pase junto a vos♡</p>
+
+    <p>Con muchísimo cariño, Dari</p>
+    <p>Te amo ♡</p>
+
+  </div>
+
+  <p style="color:#d04449;font-size:9px;letter-spacing:2px;">
+    FIN DEL DOCUMENTO // ACCESO PRIVADO
+  </p>
+
+</div>
+
   </div>
 
   <div style="

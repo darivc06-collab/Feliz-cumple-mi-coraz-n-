@@ -443,9 +443,64 @@ box-sizing:border-box;
     <p style="color:#aeb5b6;font-size:12px;">
       Se han detectado objetos y sorpresas para el sujeto 021.
     </p>
-    <button onclick="alert('Inventario en preparación.')">
+    <button onclick="document.getElementById('sorpresa').style.display='block'">
       CONSULTAR INVENTARIO
     </button>
+    
+<div id="sorpresa" style="
+display:none;
+position:fixed;
+inset:0;
+z-index:99999;
+overflow-y:auto;
+background:#171a18;
+color:#e2dfd2;
+padding:25px 14px;
+box-sizing:border-box;
+text-align:center;
+">
+  <h2 style="letter-spacing:3px;color:#c8c6ae;">ATTACHÉ CASE</h2>
+  <p style="font-size:11px;letter-spacing:2px;color:#9b9b88;">INVENTARIO PERSONAL // SUJETO 021</p>
+
+  <div style="
+  max-width:430px;
+  margin:25px auto;
+  padding:14px;
+  background:#514b3d;
+  border:5px solid #81775f;
+  border-radius:12px;
+  box-shadow:0 8px 25px #000;
+  ">
+    <div style="
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:5px;
+    padding:8px;
+    background:#252721;
+    border:3px solid #93876a;
+    ">
+      <button onclick="alert('Hierba verde: restaura la salud. ♡')" style="aspect-ratio:1;background:#4c6041;font-size:27px;">🌿</button>
+      <button onclick="alert('Munición: energía para seguir adelante.')" style="aspect-ratio:1;background:#4c493e;font-size:25px;">🔫</button>
+      <button onclick="alert('Spray de primeros auxilios: cuidado y protección.')" style="aspect-ratio:1;background:#4c493e;font-size:25px;">🧴</button>
+      <button onclick="alert('Tesoro desconocido...')" style="aspect-ratio:1;background:#62583c;font-size:27px;">💎</button>
+      <button style="aspect-ratio:1;background:#383a32;"> </button>
+      <button style="aspect-ratio:1;background:#383a32;"> </button>
+      <button style="aspect-ratio:1;background:#383a32;"> </button>
+      <button style="aspect-ratio:1;background:#383a32;"> </button>
+    </div>
+    <p style="font-size:10px;letter-spacing:2px;color:#d0c7a9;">CASE STATUS: ORGANIZED</p>
+  </div>
+
+  <p style="color:#c9b98b;">Hay un tesoro que no aparece en ningún otro inventario.</p>
+  <button onclick="alert('RECOMPENSA DESBLOQUEADA: mi corazón. Es tuyo. ♡')" style="padding:13px 18px;background:#806d43;color:white;border:1px solid #c6b47c;">
+    EXAMINAR TESORO 💎
+  </button>
+
+  <button onclick="document.getElementById('sorpresa').style.display='none'" style="display:block;margin:30px auto;padding:12px 20px;background:#333;color:white;border:1px solid #777;">
+    VOLVER AL EXPEDIENTE
+  </button>
+</div>
+
   </div>
 
   <p style="color:#687273;font-size:9px;letter-spacing:2px;margin-top:25px;">

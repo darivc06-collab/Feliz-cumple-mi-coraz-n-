@@ -341,51 +341,86 @@ border-top:1px solid #555;
   ABRIR DOCUMENTO
 </button>
 
+
 <div id="carta-secreta" style="
 display:none;
-margin-top:20px;
-padding:20px;
-background:#171a1b;
-border:1px solid #8d292d;
+position:fixed;
+inset:0;
+z-index:99999;
+overflow-y:auto;
+background:#242426;
+padding:22px 12px;
+box-sizing:border-box;
 ">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap');
+    #carta-secreta .hoja {
+      position:relative;
+      box-sizing:border-box;
+      max-width:620px;
+      min-height:90vh;
+      margin:0 auto;
+      padding:65px 25px 45px 52px;
+      background-color:#fffefa;
+      background-image:linear-gradient(to bottom, transparent 35px, #dce5f0 36px);
+      background-size:100% 36px;
+      border-left:2px solid #e9a9b5;
+      box-shadow:0 5px 25px #0008;
+    }
+    #carta-secreta .escrito {
+      font-family:'Caveat',cursive;
+      font-size:21px;
+      line-height:36px;
+      color:#343b50;
+    }
+    #carta-secreta .escrito p {
+      margin:0 0 18px;
+    }
+  </style>
 
-  <p style="color:#d04449;font-size:10px;letter-spacing:3px;">
-    UMBRELLA CORPORATION // DOCUMENTO PRIVADO
-  </p>
+  <div class="hoja">
+    <div style="position:absolute;top:15px;right:20px;font-size:17px;">
+      ♡ 🌷
+    </div>
+    <div style="position:absolute;top:95px;right:12px;font-size:17px;">
+      🎀
+    </div>
+    <div style="position:absolute;bottom:75px;right:18px;font-size:17px;">
+      ♥
+    </div>
 
-  <h2 style="color:#e5e5e5;letter-spacing:2px;">
-    CORRESPONDENCIA CONFIDENCIAL
-  </h2>
+    <div style="text-align:center;font-family:'Caveat',cursive;font-size:27px;color:#bd7187;margin-bottom:20px;">
+      I wolf you ♡
+    </div>
 
-  <p style="color:#92999a;font-size:10px;">
-    DESTINATARIO: SUJETO 021
-  </p>
+    <div class="escrito">
+      <!-- PEGÁ AQUÍ TU CARTA COMPLETA -->
+      <p>Feliz cumpleaños corazonsote, deseo que en este día te la pases super al lado de tu familia y que Dios te conceda un montononon de años más.</p>
 
-  <div style="
-  border-top:1px solid #555;
-  margin-top:18px;
-  padding-top:18px;
-  color:#dedede;
-  font-family:Georgia,serif;
-  font-size:15px;
-  line-height:2;
-  ">
+<p>Me hace feliz saber que puedo celebrar otro cumpleaños con vos, te amo muchote y quiero que sepas que sos alguien especial para mi, gracias porque se que haces el intento de entenderme cuando te cuento algo que me pone mal, gracias porque haces lo posible para estar conmigo, gracias por quererme cuando a veces ni yo misma lo hago. Espero que podamos pasar muchas cosas juntos, crecer juntos, que en unos años estemos juntos en una casita con jardin asi bien maciza y luces y flores y... XD bueno no me excedo. Deseo que en esta nueva etapa para vos y este nuevo año que viene esté lleno de muchos éxitos para vos, que podas progresar y ver de lo que sos capaz, estoy orgullosa y feliz de ver que intentas ser mejor cada día. Que este sea uno de tantos cumpleaños que pase junto a vos♡</p>
 
-    <!-- ESCRIBÍ TU CARTA AQUÍ -->
+<p>Con muchísimo cariño, Dari</p>
+<p>Te amo ♡</p>
+    </div>
 
-    <p>Para mi persona favorita...</p>
-
-    <p>Feliz cumpleaños corazonsote, deseo que en este día te la pases super al lado de tu familia y que Dios te conceda un montononon de años más.</p>
-
-    <p>Me hace feliz saber que puedo celebrar otro cumpleaños con vos, te amo muchote y quiero que sepas que sos alguien especial para mi, gracias porque se que haces el intento de entenderme cuando te cuento algo que me pone mal, gracias porque haces lo posible para estar conmigo, gracias por quererme cuando a veces ni yo misma lo hago.
-    Espero que podamos pasar muchas cosas juntos, crecer juntos, que en unos años estemos juntos en una casita con jardin asi bien maciza y luces y flores y... XD bueno no me excedo.
-      Deseo que en esta nueva etapa para vos y este nuevo año que viene esté lleno de muchos éxitos para vos, que podas progresar y ver de lo que sos capaz, estoy orgullosa y feliz de ver que intentas ser mejor cada día.
-    Que este sea uno de tantos cumpleaños que pase junto a vos♡</p>
-
-    <p>Con muchísimo cariño, Dari</p>
-    <p>Te amo ♡</p>
-
+    <div style="text-align:center;font-size:18px;margin-top:25px;">
+      ♡ ✿ ♡
+    </div>
   </div>
+
+  <button onclick="document.getElementById('carta-secreta').style.display='none'" style="
+  display:block;
+  margin:18px auto;
+  padding:11px 22px;
+  background:#a94f65;
+  color:white;
+  border:1px solid #e9a9b5;
+  letter-spacing:2px;
+  ">
+    VOLVER AL EXPEDIENTE
+  </button>
+</div>
+
 
   <p style="color:#d04449;font-size:9px;letter-spacing:2px;">
     FIN DEL DOCUMENTO // ACCESO PRIVADO

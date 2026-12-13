@@ -2,116 +2,264 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE WESKER FILE // 021</title>
 
-    <title>The Wesker File | 021</title>
+<style>
+* { box-sizing: border-box; }
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+    radial-gradient(ellipse at center, #252b2d, #080a0b 75%);
+  background-size: 4px 4px, 4px 4px, auto;
+  color: #dedede;
+  font-family: Arial, sans-serif;
+}
 
-        body {
-            margin: 0;
-            background-color: #17231d;
-            color: #e8e5d8;
-            font-family: Georgia, serif;
-        }
+.file {
+  width: 100%;
+  max-width: 560px;
+  padding: 27px;
+  background: rgba(8,10,11,.96);
+  border: 1px solid #555b5c;
+  box-shadow: 0 0 35px #000;
+}
 
-        .portada {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 25px;
-            background:
-                radial-gradient(circle, #34483a 0%, #17231d 70%);
-        }
+.header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #454b4d;
+}
 
-        .sello {
-            color: #b8c69b;
-            letter-spacing: 5px;
-            font-size: 12px;
-            border: 1px solid #78866c;
-            padding: 10px 18px;
-        }
+.logo {
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+}
 
-        h1 {
-            font-size: clamp(38px, 9vw, 65px);
-            margin: 35px 0 10px;
-            color: #e9e2cf;
-            letter-spacing: 3px;
-        }
+.brand {
+  font-size: 18px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
 
-        h2 {
-            color: #b6c99b;
-            font-size: 18px;
-            letter-spacing: 5px;
-            font-weight: normal;
-        }
+.brand small {
+  display: block;
+  color: #92999a;
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
 
-        .descripcion {
-            max-width: 400px;
-            line-height: 1.8;
-            color: #c6c8b9;
-            margin: 25px 0;
-        }
+.warning {
+  margin-top: 27px;
+  display: inline-block;
+  padding: 8px 11px;
+  border: 1px solid #a32b32;
+  color: #e34a50;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
 
-        button {
-            background: #8d292d;
-            color: white;
-            border: 1px solid #c66b65;
-            padding: 15px 25px;
-            font-size: 12px;
-            letter-spacing: 3px;
-            cursor: pointer;
-        }
+h1 {
+  font-size: clamp(38px, 9vw, 55px);
+  line-height: .98;
+  letter-spacing: 2px;
+  margin: 23px 0 10px;
+}
 
-        button:hover {
-            background: #ad383b;
-        }
+.subtitle {
+  color: #a2aaab;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
 
-        .pie {
-            margin-top: 55px;
-            font-size: 11px;
-            color: #82917e;
-            letter-spacing: 2px;
-        }
-    </style>
+.stripe {
+  height: 5px;
+  margin: 25px 0;
+  background: repeating-linear-gradient(
+    135deg,
+    #a52a30 0px,
+    #a52a30 12px,
+    #171a1b 12px,
+    #171a1b 24px
+  );
+  opacity: .8;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid #343a3c;
+  border-bottom: 1px solid #343a3c;
+}
+
+.details span {
+  display: block;
+  color: #778183;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.details strong {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.red { color: #d04449; }
+
+.message {
+  color: #adb5b6;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 25px 0;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  background: #841e25;
+  color: white;
+  border: 1px solid #c13c43;
+  font-size: 11px;
+  letter-spacing: 3px;
+  cursor: pointer;
+}
+
+button:hover { background: #a52a32; }
+
+#response {
+  display: none;
+  margin-top: 22px;
+  text-align: center;
+  color: #d6b76c;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.terminal {
+  margin-top: 25px;
+  padding: 13px;
+  background: #101516;
+  border-left: 2px solid #a52a30;
+  color: #7d9990;
+  font-size: 9px;
+  line-height: 1.9;
+  letter-spacing: 1px;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #343a3c;
+  margin-top: 25px;
+  padding-top: 15px;
+  color: #737d7f;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+</style>
 </head>
 
 <body>
+<main class="file">
 
-    <main class="portada">
+  <div class="header">
+    <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" fill="#a52a30"/>
+      <circle cx="50" cy="50" r="42" fill="#e5e5e5"/>
+      <path d="M50 8 A42 42 0 0 1 86.4 29 L50 50 Z" fill="#a52a30"/>
+      <path d="M86.4 29 A42 42 0 0 1 86.4 71 L50 50 Z" fill="#e5e5e5"/>
+      <path d="M86.4 71 A42 42 0 0 1 50 92 L50 50 Z" fill="#a52a30"/>
+      <path d="M50 92 A42 42 0 0 1 13.6 71 L50 50 Z" fill="#e5e5e5"/>
+      <path d="M13.6 71 A42 42 0 0 1 13.6 29 L50 50 Z" fill="#a52a30"/>
+      <path d="M13.6 29 A42 42 0 0 1 50 8 L50 50 Z" fill="#e5e5e5"/>
+      <circle cx="50" cy="50" r="7" fill="#171a1b"/>
+    </svg>
 
-        <div class="sello">
-            UMBRELLA CORPORATION
-        </div>
+    <div class="brand">
+      UMBRELLA
+      <small>CORPORACIÓN UMBRELLA</small>
+      <small>DIVISIÓN DE INVESTIGACIÓN</small>
+    </div>
+  </div>
 
-        <h1>THE WESKER FILE</h1>
+  <div class="warning">⚠ ACCESO RESTRINGIDO // NIVEL 4</div>
 
-        <h2> SPECIAL EDITION Nº 021 </h2>
+  <h1>THE WESKER<br>FILE</h1>
+  <div class="subtitle">EXPEDIENTE PERSONAL // 021</div>
 
-        <p class="descripcion">
-            A new chapter begins...
+  <div class="stripe"></div>
 
-            Hoy se celebra a una persona extraordinaria.
-            Este expediente ha sido preparado especialmente
-            para su cumpleaños.
-        </p>
+  <div class="details">
+    <div>
+      <span>IDENTIFICACIÓN</span>
+      <strong>SUJETO 021</strong>
+    </div>
+    <div>
+      <span>CLASIFICACIÓN</span>
+      <strong class="red">CONFIDENCIAL</strong>
+    </div>
+    <div>
+      <span>DEPARTAMENTO</span>
+      <strong>ARCHIVOS ESPECIALES</strong>
+    </div>
+    <div>
+      <span>ESTADO</span>
+      <strong class="red">ACTIVO</strong>
+    </div>
+  </div>
 
-        <button>
-            OPEN CLASSIFIED FILE
-        </button>
+  <p class="message">
+    Se ha iniciado un protocolo especial.<br>
+    Una persona ha sido seleccionada para una misión
+    de suma importancia.<br><br>
+    El expediente contiene información clasificada
+    y un mensaje reservado exclusivamente para el
+    sujeto 021.<br><br>
+    <span class="red">Advertencia:</span> se recomienda continuar.
+  </p>
 
-        <div class="pie">
-            CONFIDENTIAL · DECEMBER 2026
-        </div>
+  <button onclick="accessFile()">DESBLOQUEAR EXPEDIENTE</button>
 
-    </main>
+  <div id="response">
+    ACCESO CONCEDIDO.<br>
+    SUJETO 021 — EXPEDIENTE DISPONIBLE.<br>
+    Feliz cumpleaños. Tu misión comienza ahora.
+  </div>
 
+  <div class="terminal">
+    > INICIANDO SISTEMA...<br>
+    > VERIFICANDO IDENTIDAD...<br>
+    > SUJETO 021 DETECTADO<br>
+    > ESPERANDO AUTORIZACIÓN...
+  </div>
+
+  <div class="bottom">
+    <span>SISTEMA: <span class="red">ACTIVO</span></span>
+    <span>15 · 12 · 2026</span>
+  </div>
+
+</main>
+
+<script>
+function accessFile() {
+  document.getElementById("response").style.display = "block";
+}
+</script>
 </body>
 </html>

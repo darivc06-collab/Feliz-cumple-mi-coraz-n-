@@ -446,60 +446,127 @@ box-sizing:border-box;
     <button onclick="document.getElementById('sorpresa').style.display='block'">
       CONSULTAR INVENTARIO
     </button>
-    
+  
 <div id="sorpresa" style="
 display:none;
 position:fixed;
 inset:0;
 z-index:99999;
 overflow-y:auto;
-background:#171a18;
-color:#e2dfd2;
-padding:25px 14px;
+background:radial-gradient(ellipse at top,#343a35,#101210 75%);
+color:#dedbcb;
+padding:24px 12px 35px;
 box-sizing:border-box;
+font-family:Arial,sans-serif;
 text-align:center;
 ">
-  <h2 style="letter-spacing:3px;color:#c8c6ae;">ATTACHÉ CASE</h2>
-  <p style="font-size:11px;letter-spacing:2px;color:#9b9b88;">INVENTARIO PERSONAL // SUJETO 021</p>
+<style>
+#sorpresa .case {
+max-width:440px;
+margin:20px auto;
+padding:13px;
+background:linear-gradient(135deg,#77715d,#37392f 35%,#68634f);
+border:5px solid #93896c;
+border-radius:15px;
+box-shadow:0 12px 35px #000;
+}
+#sorpresa .case-inner {
+padding:10px;
+background:#242721;
+border:3px solid #8a8063;
+box-shadow:inset 0 0 15px #000;
+}
+#sorpresa .grid {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:6px;
+}
+#sorpresa .slot {
+aspect-ratio:1;
+background:linear-gradient(145deg,#41443a,#252820);
+border:2px solid #77745f;
+color:#ddd;
+font-size:34px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+box-shadow:inset 0 0 9px #000;
+}
+#sorpresa .slot:focus {
+outline:2px solid #d4c38d;
+}
+#sorpresa .description {
+max-width:440px;
+margin:15px auto;
+padding:18px;
+background:#252820;
+border:1px solid #77745f;
+text-align:left;
+min-height:105px;
+box-sizing:border-box;
+}
+#sorpresa .back {
+padding:13px 20px;
+background:#37392f;
+color:#eee9d8;
+border:1px solid #999078;
+letter-spacing:2px;
+margin-top:20px;
+}
+</style>
 
-  <div style="
-  max-width:430px;
-  margin:25px auto;
-  padding:14px;
-  background:#514b3d;
-  border:5px solid #81775f;
-  border-radius:12px;
-  box-shadow:0 8px 25px #000;
-  ">
-    <div style="
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:5px;
-    padding:8px;
-    background:#252721;
-    border:3px solid #93876a;
-    ">
-      <button onclick="alert('Hierba verde: restaura la salud. ♡')" style="aspect-ratio:1;background:#4c6041;font-size:27px;">🌿</button>
-      <button onclick="alert('Munición: energía para seguir adelante.')" style="aspect-ratio:1;background:#4c493e;font-size:25px;">🔫</button>
-      <button onclick="alert('Spray de primeros auxilios: cuidado y protección.')" style="aspect-ratio:1;background:#4c493e;font-size:25px;">🧴</button>
-      <button onclick="alert('Tesoro desconocido...')" style="aspect-ratio:1;background:#62583c;font-size:27px;">💎</button>
-      <button style="aspect-ratio:1;background:#383a32;"> </button>
-      <button style="aspect-ratio:1;background:#383a32;"> </button>
-      <button style="aspect-ratio:1;background:#383a32;"> </button>
-      <button style="aspect-ratio:1;background:#383a32;"> </button>
-    </div>
-    <p style="font-size:10px;letter-spacing:2px;color:#d0c7a9;">CASE STATUS: ORGANIZED</p>
+<h2 style="letter-spacing:3px;color:#d1c9a9;">ATTACHÉ CASE</h2>
+<p style="font-size:10px;letter-spacing:3px;color:#aaa58e;">
+INVENTARIO PERSONAL // SUJETO 021
+</p>
+
+<div class="case">
+  <div style="display:flex;justify-content:space-between;font-size:10px;color:#d4c9a6;margin-bottom:9px;">
+    <span>UMBRELLA STORAGE</span>
+    <span>CASE 021</span>
   </div>
-
-  <p style="color:#c9b98b;">Hay un tesoro que no aparece en ningún otro inventario.</p>
-  <button onclick="alert('RECOMPENSA DESBLOQUEADA: mi corazón. Es tuyo. ♡')" style="padding:13px 18px;background:#806d43;color:white;border:1px solid #c6b47c;">
-    EXAMINAR TESORO 💎
-  </button>
-
-  <button onclick="document.getElementById('sorpresa').style.display='none'" style="display:block;margin:30px auto;padding:12px 20px;background:#333;color:white;border:1px solid #777;">
-    VOLVER AL EXPEDIENTE
-  </button>
+  <div class="case-inner">
+    <div class="grid">
+      <button class="slot" onclick="examinar('HIERBA VERDE','Restaura la salud. Incluso en medio del caos, siempre hay algo que te devuelve la vida. ♡')">🌿</button>
+      <button class="slot" onclick="examinar('SPRAY MÉDICO','PROTOCOLO DE RECUPERACIÓN: cuidate mucho, sujeto 021. Quiero tenerte conmigo por muchísimo tiempo.')">🧴</button>
+      <button class="slot" onclick="examinar('MUNICIÓN','RECURSOS DE COMBATE: para todas las batallas que todavía te esperan. Sé que podés con ellas.')">🔫</button>
+      <button class="slot" onclick="examinar('GRANADA','ADVERTENCIA: demasiado peligro en un solo objeto. Usar con precaución. XD')">💣</button>
+      <button class="slot" onclick="examinar('HIERBA ROJA','Potencia los efectos de recuperación. Como vos, que hacés mis días mucho mejores.')">🍃</button>
+      <button class="slot" onclick="examinar('HUEVO','Un objeto inesperado. No preguntes cómo llegó hasta aquí. JAJAJA.')">🥚</button>
+      <button class="slot" onclick="examinar('LLAVE','Parece abrir algo importante. Tal vez una puerta, tal vez un nuevo capítulo juntos.')">🗝️</button>
+      <button class="slot" onclick="examinar('TESORO ESPECIAL','VALOR: INCALCULABLE. No existe otro igual. Este objeto me recuerda a vos. Te amo. ♡')">💎</button>
+    </div>
+  </div>
+  <p style="font-size:10px;letter-spacing:2px;color:#d0c7a9;margin-bottom:0;">
+    CASE STATUS: ORGANIZED
+  </p>
 </div>
+
+<div class="description" id="detalle-objeto">
+  <div style="font-size:10px;letter-spacing:2px;color:#b9ad83;">EXAMINAR OBJETO</div>
+  <h3 style="margin:10px 0;color:#e0d4ac;">Seleccioná un objeto</h3>
+  <p style="font-size:13px;color:#bdb9aa;">Tocá cualquiera de los espacios para consultar su información.</p>
+</div>
+
+<p style="font-size:10px;color:#898979;letter-spacing:2px;">
+INVENTARIO COMPLETADO // 021
+</p>
+
+<button class="back" onclick="document.getElementById('sorpresa').style.display='none'">
+VOLVER AL EXPEDIENTE
+</button>
+</div>
+
+<script>
+function examinar(nombre,mensaje) {
+  document.getElementById('detalle-objeto').innerHTML =
+  '<div style="font-size:10px;letter-spacing:2px;color:#b9ad83;">INFORMACIÓN DEL OBJETO</div>' +
+  '<h3 style="margin:10px 0;color:#e0d4ac;">' + nombre + '</h3>' +
+  '<p style="font-size:14px;line-height:1.7;color:#d1cdbd;">' + mensaje + '</p>';
+}
+</script>
+  
 
   </div>
 

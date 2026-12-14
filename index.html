@@ -493,6 +493,12 @@ justify-content:center;
 cursor:pointer;
 box-shadow:inset 0 0 9px #000;
 }
+  #sorpresa .slot img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  display: block;
+  } 
 #sorpresa .slot:focus {
 outline:2px solid #d4c38d;
 }
@@ -528,15 +534,23 @@ INVENTARIO PERSONAL // SUJETO 021
   </div>
   <div class="case-inner">
     <div class="grid">
-      <button class="slot" onclick="examinar('HIERBA VERDE','Restaura la salud. Incluso en medio del caos, siempre hay algo que te devuelve la vida. ♡')">🌿</button>
-      <button class="slot" onclick="examinar('SPRAY MÉDICO','PROTOCOLO DE RECUPERACIÓN: cuidate mucho, sujeto 021. Quiero tenerte conmigo por muchísimo tiempo.')">🧴</button>
-      <button class="slot" onclick="examinar('MUNICIÓN','RECURSOS DE COMBATE: para todas las batallas que todavía te esperan. Sé que podés con ellas.')">🔫</button>
-      <button class="slot" onclick="examinar('GRANADA','ADVERTENCIA: demasiado peligro en un solo objeto. Usar con precaución. XD')">💣</button>
-      <button class="slot" onclick="examinar('HIERBA ROJA','Potencia los efectos de recuperación. Como vos, que hacés mis días mucho mejores.')">🍃</button>
-      <button class="slot" onclick="examinar('HUEVO','Un objeto inesperado. No preguntes cómo llegó hasta aquí. JAJAJA.')">🥚</button>
-      <button class="slot" onclick="examinar('LLAVE','Parece abrir algo importante. Tal vez una puerta, tal vez un nuevo capítulo juntos.')">🗝️</button>
-      <button class="slot" onclick="examinar('TESORO ESPECIAL','VALOR: INCALCULABLE. No existe otro igual. Este objeto me recuerda a vos. Te amo. ♡')">💎</button>
-    </div>
+     
+<button class="slot" onclick="examinar('HIERBA VERDE','Restaura la salud. Incluso en medio del caos, siempre hay algo que te devuelve la vida. ♡')"><img src="hierbaverde.png" alt="Hierba verde"></button>
+
+<button class="slot" onclick="examinar('SPRAY MÉDICO','PROTOCOLO DE RECUPERACIÓN: cuidate mucho, sujeto Mi amor. Quiero tenerte conmigo por muchísimo tiempo.')"><img src="spray%20medico.png" alt="Spray médico"></button>
+
+<button class="slot" onclick="examinar('MUNICIÓN','RECURSOS DE COMBATE: para todas las batallas que todavía te esperan. Sé que podés con ellas.')"><img src="balas.png" alt="Munición"></button>
+
+<button class="slot" onclick="examinar('GRANADA','ADVERTENCIA: demasiado peligro en un solo objeto. XD')"><img src="granada.png" alt="Granada"></button>
+
+<button class="slot" onclick="examinar('HIERBA ROJA','Potencia los efectos de recuperación. Como vos, que hacés mis días mucho mejores.')"><img src="hierba%20roja.png" alt="Hierba roja"></button>
+
+<button class="slot" onclick="examinar('I WOLF YOU','No es un objeto común del inventario. Es mi forma de decirte cuánto te quiero. ♡')"><img src="lobo.png" alt="Lobito"></button>
+
+<button class="slot" onclick="examinar('LLAVE','Parece abrir algo importante. Tal vez una puerta, tal vez un nuevo capítulo juntos.')"><img src="llave.png" alt="Llave"></button>
+
+<button class="slot" onclick="examinar('TESORO ESPECIAL','VALOR: INCALCULABLE. No existe otro igual. Este objeto me recuerda a vos. Te amo. ♡')"><img src="tesoro.png" alt="Tesoro"></button>
+     </div>
   </div>
   <p style="font-size:10px;letter-spacing:2px;color:#d0c7a9;margin-bottom:0;">
     CASE STATUS: ORGANIZED

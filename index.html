@@ -172,6 +172,10 @@ button:hover { background: #a52a32; }
   font-size: 9px;
   letter-spacing: 2px;
 }
+  @keyframes alerta {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+  }
 </style>
 </head>
 
@@ -198,8 +202,7 @@ button:hover { background: #a52a32; }
     </div>
   </div>
 
-  <div class="warning">⚠ ACCESO RESTRINGIDO // NIVEL 4</div>
-
+  <div class="warning" style="color:#ff4545; text-shadow:0 0 8px #ff0000; animation:alerta 1.5s infinite alternate;">⚠ ACCESO RESTRINGIDO // NIVEL 4</div>
   <h1>THE WESKER<br>FILE</h1>
   <div class="subtitle">EXPEDIENTE PERSONAL // 021</div>
 
@@ -314,7 +317,7 @@ border-top:1px solid #555;
     Hoy se registra un acontecimiento extraordinario.
     Una nueva etapa comienza y esta vez la misión es
     disfrutar, reír, cumplir sueños y vivir muchísimas
-    aventuras.
+    experiencias.
   </p>
 
   <p style="color:#d04449; font-size:11px;">
